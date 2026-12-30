@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Het wiel van Gommans</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-LlaWU8tjkkP15uR5xDtjNu6OysmxkeSxU5PtCCI5wqA=' 'sha256-SJ7tZFCl8nc77TBgk4z2tj7m+YR7qKbahPoFZ4glcqM=';style-src 'unsafe-inline';img-src 'self' blob: data: https://wiel-van-gommans.vercel.app;media-src blob: https://wiel-van-gommans.vercel.app https://qpxfmnnpeetfqkqu.private.blob.vercel-storage.com;font-src 'self';connect-src 'self' blob: https://wiel-van-gommans.vercel.app https://vercel.com;base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#281234">
+<meta property="og:title" content="Het wiel van Gommans">
+<meta property="og:description" content="Stamboom van de familie Gommans, met foto’s en verhalen. Je opent hem met je eigen account.">
+<meta property="og:image" content="https://remigommans.nl/icoon/deel.jpg">
+<meta property="og:url" content="https://remigommans.nl/">
+<meta property="og:type" content="website">
+<link rel="icon" href="icoon/wiel.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icoon/wiel-180.png">
+<link rel="preload" href="font/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Grenze Gotisch";font-weight:500 700;font-display:swap;src:url(font/grenze-gotisch.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(font/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(font/alegreya-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:italic;font-display:swap;src:url(font/alegreya-sans-400i.woff2) format("woff2")}
+</style>
+<style id="slotstijl">
+/* het wiel als slot: elk teken draait het een spaak verder */
+#slot,#slot *{box-sizing:border-box;margin:0;min-width:0}
+html,body{margin:0;background:#281234;-webkit-text-size-adjust:100%}
+#slot{--w:max(118svh,74vw);--x:calc(100% - var(--w)*.36);--y:50%;--basis:0deg;position:relative;min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip;isolation:isolate;color:#fff7dc;font:20px/1.42 "Alegreya Sans",Candara,"Segoe UI",sans-serif;display:grid;align-items:center}
+#gloed{position:absolute;inset:0;z-index:-2;background:#281234}
+#gloed::after{content:"";position:absolute;inset:0;opacity:var(--vuur,.42);transition:opacity .5s;background:radial-gradient(circle calc(var(--w)*.98) at var(--x) var(--y),rgb(255,250,225) 0,rgb(255,226,130) 9%,rgb(240,160,60) 20%,rgb(190,75,45) 35%,rgb(110,36,70) 53%,rgb(60,24,70) 76%,rgb(40,18,52) 100%)}
+#rol{position:absolute;z-index:-1;width:var(--w);height:var(--w);left:var(--x);top:var(--y);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2)}
+#rol div{width:100%;height:100%}
+#stand{transform:rotate(calc(var(--basis) + var(--stand,27.692deg)));transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+#stand svg{display:block;width:100%;height:100%;overflow:visible}
+#stand .hout{transition:fill .35s}
+#vak{width:clamp(400px,32vw,540px);margin-left:max(5vw,18px,(100vw - 1500px)/2 + 5vw);padding-block:32px}
+#slot h1{font:700 clamp(58px,5.9vw,104px)/.86 "Grenze Gotisch","Luminari",Georgia,serif;letter-spacing:-.005em;text-wrap:balance}
+#slot p{margin-top:20px;max-width:26em;text-wrap:pretty}
+#slot .ruim{margin-top:28px}#slot p a{font-weight:700;color:#ffdf8a;text-underline-offset:.18em;text-decoration-thickness:1px}#slot p a:hover{text-decoration-thickness:3px}
+#slot[data-stand=nieuw] h1{font-size:clamp(44px,4vw,68px)}
+#slot [hidden]{display:none!important}
+#slot label{display:block;font-weight:700;line-height:1.25}
+#slot small{display:block;font-size:17px;font-weight:400;line-height:1.3}
+#slot label{margin-top:16px}
+.veld{position:relative}
+#slot form input:not([type=checkbox]),#slot textarea{display:block;width:100%;height:54px;margin-top:7px;padding:0 16px;border:0;border-radius:4px;background:#f8f0d9;color:#1d1424;font:400 21px/1.2 "Alegreya Sans",Candara,"Segoe UI",sans-serif;-webkit-appearance:none;appearance:none}
+#slot .veld input{padding-right:84px!important}
+#slot input[type=password]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:.06em}
+#slot textarea{height:80px;padding:10px 16px;line-height:1.35;resize:none}
+#slot [aria-invalid=true]{box-shadow:inset 0 0 0 3px #d9481c}
+#slot button,#slot .kies{font:700 19px/1.2 "Alegreya Sans",Candara,"Segoe UI",sans-serif;border:0;border-radius:4px;cursor:pointer;min-height:54px}
+#slot .toon{position:absolute;right:0;top:0;padding:0 16px;background:none;color:#1d1424;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;font-size:17px}
+#slot .toon:hover{text-decoration-thickness:3px}
+#slot label.blijf{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;font-weight:400;cursor:pointer}
+#blijf{flex:none;width:24px;height:24px;margin:0;accent-color:#ffdf8a}
+#slot .hoofd{width:100%;margin-top:20px;background:#ffdf8a;color:#1d1424}
+#slot .blijf+.hoofd{margin-top:8px}
+#slot .hoofd:hover{background:#fff}
+#slot .hoofd:disabled{background:#ffdf8a;opacity:.75;cursor:default}
+.anders{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
+#slot .kies{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:.2em;text-decoration-thickness:1px}
+#slot .kies:hover{text-decoration-thickness:3px}
+#slot :focus-visible{outline:3px solid #ffdf8a;outline-offset:3px}
+#slot .toon:focus-visible{outline-color:#1d1424;outline-offset:-6px}
+#slot .fout,#slot .let{margin-top:16px;padding:12px 16px;border-radius:4px;background:#fff7dc;color:#7d1f14;line-height:1.32}#slot .let{color:#1d1424}
+#slot a{color:inherit}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+#slot{--w:min(132vw,100svh);--x:50%;--onder:clamp(67px,calc(88svh - 433px),367px);--y:calc(var(--onder) - var(--w)*.5);--basis:-90deg;align-items:start}
+#vak{width:min(100% - 36px,460px);margin:0 auto;padding-block:calc(var(--onder) + 14px) 28px}
+#slot h1{font-size:clamp(50px,15.6vw,92px)}#slot[data-stand=nieuw]{--onder:67px}#slot[data-stand=nieuw] h1{font-size:clamp(38px,11vw,60px)}#slot p{margin-top:12px}#slot .ruim{margin-top:16px}}
+@supports not (height:1svh){#slot{--w:max(118vh,74vw)}@media(max-width:900px),(max-aspect-ratio:1/1){#slot{--w:132vw;--onder:66vw}}}
+/* na het openen */
+.opent #slot{position:fixed;inset:0;z-index:100;pointer-events:none}
+.opent #vak{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#stand,#gloed::after,#stand .hout{transition:none}}
+</style></head><body>
+<div id="slot"><i id="gloed"></i><div id="rol" aria-hidden="true"><div id="stand"></div></div>
+<main id="vak"><h1>Het wiel van&nbsp;Gommans</h1>
+<p id="uitleg">Een stamboom voor de familie.</p>
+<p id="let" class="let" role="status" hidden></p>
+<form id="deur" data-stand="in" novalidate hidden>
+<p>Een stamboom voor de familie. Ben je hier voor het eerst, <a href="#account">maak dan een account</a>.</p>
+<label for="mail" class="ruim">Mailadres</label>
+<input id="mail" type="email" name="username" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="160" aria-describedby="fout-in">
+<label for="ww">Wachtwoord</label>
+<div class="veld"><input id="ww" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200" aria-describedby="fout-in"><button class="toon" type="button" aria-controls="ww" aria-pressed="false">Toon</button></div>
+<p id="fout-in" class="fout" role="alert" hidden></p>
+<label class="blijf"><input id="blijf" type="checkbox" checked>Ingelogd blijven op dit apparaat</label>
+<button class="hoofd">Open de stamboom</button>
+<p class="anders"><a class="kies" href="#vergeten">Wachtwoord vergeten</a></p></form>
+<form id="aanvraag" data-stand="nieuw" novalidate hidden>
+<p>Remi kijkt eerst of hij je kent. Daarna kun je erin.</p>
+<label for="nnaam" class="ruim">Je naam</label>
+<input id="nnaam" type="text" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" aria-describedby="fout-nieuw">
+<label for="nfam">Hoe ben je familie?<small>Bijvoorbeeld: mijn opa was een broer van Remi’s opa.</small></label>
+<textarea id="nfam" name="relatie" rows="2" autocomplete="off" maxlength="200" aria-describedby="fout-nieuw"></textarea>
+<label for="nmail">Mailadres<small>Daar log je mee in. Alleen Remi ziet het.</small></label>
+<input id="nmail" type="email" name="username" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="160" aria-describedby="fout-nieuw">
+<label for="nww">Kies een wachtwoord<small>Minstens acht tekens.</small></label>
+<div class="veld"><input id="nww" type="password" name="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200" aria-describedby="fout-nieuw"><button class="toon" type="button" aria-controls="nww" aria-pressed="false">Toon</button></div>
+<p id="fout-nieuw" class="fout" role="alert" hidden></p>
+<button class="hoofd">Vraag een account aan</button>
+<p class="anders"><a class="kies" href="#inloggen">Ik heb al een account</a></p></form>
+<div id="wacht" data-stand="wacht" hidden>
+<p>Je aanvraag ligt bij Remi. Zodra hij hem goedkeurt, gaat de stamboom hier vanzelf open. Je kunt deze pagina ook sluiten en later terugkomen.</p>
+<p id="fout-wacht" class="let" role="status" hidden></p>
+<button class="hoofd" type="button">Kijk of het al kan</button>
+<p class="anders"><a class="kies" href="#inloggen">Log in met een ander account</a></p></div>
+<form id="kwijt" data-stand="vergeten" novalidate hidden>
+<p>Vul je mailadres in. Remi krijgt dan bericht en stuurt je een link waarmee je een nieuw wachtwoord kiest.</p>
+<label for="kmail" class="ruim">Mailadres</label>
+<input id="kmail" type="email" name="username" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="160" aria-describedby="fout-vergeten">
+<p id="fout-vergeten" class="fout" role="alert" hidden></p>
+<button class="hoofd">Vraag Remi om een link</button>
+<p class="anders"><a class="kies" href="#inloggen">Terug naar inloggen</a></p></form>
+<form id="herstel" data-stand="herstel" novalidate hidden>
+<p id="hwie"></p>
+<input id="hmail" type="email" name="username" autocomplete="username" readonly hidden>
+<label for="hww" class="ruim">Nieuw wachtwoord<small>Minstens acht tekens.</small></label>
+<div class="veld"><input id="hww" type="password" name="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200" aria-describedby="fout-herstel"><button class="toon" type="button" aria-controls="hww" aria-pressed="false">Toon</button></div>
+<p id="fout-herstel" class="fout" role="alert" hidden></p>
+<button class="hoofd">Bewaar en open de stamboom</button></form>
+<noscript><p>Zet JavaScript aan om de stamboom te openen.</p></noscript></main></div>
+<script>{
+const $=s=>document.querySelector(s),root=document.documentElement,K={k:'22762323',p:'f884e8ad254b470d',s:'https://wiel-van-gommans.vercel.app'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* het wiel, met dezelfde tekenhand als de pagina */
+const I='#1d1424',N=13,S=360/N,kleur=['#f3dc8a','#edc452','#e0a035','#cf8233','#a65329','#8f3a3c','#782953','#612a70','#482f88','#2c3c98','#22569a','#26719c','#83c3d6'];
+let zaad=7;const R=()=>(zaad=(zaad*16807)%2147483647)/2147483647,rij=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const P=(r,a)=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');
+const seg=(r1,r2,a,b)=>`M${P(r2,a)}A${r2} ${r2} 0 0 1 ${P(r2,b)}L${P(r1,b)}A${r1} ${r1} 0 0 0 ${P(r1,a)}Z`;
+const streep=n=>rij(n,()=>`${(14+R()*90).toFixed(0)} ${(5+R()*26).toFixed(0)} `).trim();
+const nerf=(r1,r2,n,w=1.5,k=I,o=.6)=>rij(n,i=>`<circle r="${(r1+(i+.5)*(r2-r1)/n).toFixed(1)}" fill="none" stroke="${k}" stroke-opacity="${o}" stroke-width="${(w*(.55+R()*.8)).toFixed(2)}" stroke-dasharray="${streep(7)}" transform="rotate(${(R()*360).toFixed(0)})"/>`);
+$('#stand').innerHTML=`<svg viewBox="-520 -520 1040 1040"><defs><radialGradient id="snaaf" cx=".38" cy=".32"><stop offset="0" stop-color="#b98957"/><stop offset="1" stop-color="#4c301f"/></radialGradient><linearGradient id="sijzer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a94a4"/><stop offset=".5" stop-color="#3f394a"/><stop offset="1" stop-color="#1d1822"/></linearGradient></defs>
+${rij(N,i=>`<g transform="rotate(${i*S})"><path class="hout" d="M-428-26L-250-32L-90-19L-90 19L-250 32L-428 26Z" fill="#8a5c3a" stroke="${I}" stroke-width="3.5"/>${[13,17,21,25].map((y,j)=>`<path d="M${-424+R()*40} ${y-1}L-250 ${y+3}L${-96-R()*30} ${y*.62}" fill="none" stroke="${I}" stroke-opacity=".6" stroke-width="${1.1+j*.35}" stroke-dasharray="${streep(4)}"/>`).join('')}</g>`)}
+${rij(N,i=>`<path d="${seg(418,486,180+(i-.5)*S+.35,180+(i+.5)*S-.35)}" fill="${['#9a6c45','#8a5c3a','#a37750'][i%3]}" stroke="${I}" stroke-width="3"/>`)}
+${nerf(422,484,9,2.2)}${nerf(470,484,3,2,'#e0b88a',.7)}<circle r="498" fill="none" stroke="${I}" stroke-width="27"/><circle r="498" fill="none" stroke="url(#sijzer)" stroke-width="21"/>${nerf(489,507,3,1.6,'#d8d2e0',.4)}
+<circle r="107" fill="url(#snaaf)" stroke="${I}" stroke-width="4"/>${nerf(60,92,6,2)}<circle r="99" fill="none" stroke="url(#sijzer)" stroke-width="13"/><circle r="56" fill="none" stroke="url(#sijzer)" stroke-width="10"/><circle r="27" fill="#1d1822"/><circle cx="-6" cy="-8" r="9" fill="#9a94a4"/></svg>`;
+const slot=$('#slot'),rol=$('#rol'),hout=document.querySelectorAll('.hout');
+const stand=n=>{slot.style.setProperty('--stand',(1-n)*S+'deg');slot.style.setProperty('--vuur',Math.min(1,.42+n*.045));hout.forEach((p,i)=>p.style.fill=i<n?kleur[i]:'')};
+let spin=null;const hoek=()=>{const m=new DOMMatrix(getComputedStyle(rol).transform);return Math.atan2(m.b,m.a)*180/Math.PI};
+const draai=()=>{if(!calm&&!spin)spin=rol.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:4200,iterations:1/0})};
+const blok=()=>{if(!spin)return;const h=hoek();spin.cancel();spin=null;rol.animate([{transform:`rotate(${h}deg)`},{transform:'rotate(-9deg)',offset:.45},{transform:'rotate(5deg)',offset:.7},{transform:'rotate(-2deg)',offset:.87},{transform:'rotate(0deg)'}],{duration:620,easing:'ease-out'})};
+
+/* de server geeft wie een account heeft de sleutel, de sleutel opent de bestanden */
+const uit=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),bytes=s=>new TextEncoder().encode(s);
+const NET='De stamboom kon niet laden. Controleer je internet en probeer het opnieuw.';
+const vraag=async(pad,{b,...body}={})=>{const stop=new AbortController,t=setTimeout(()=>stop.abort(),3e4),stuur=Object.keys(body).length>0;let r,d;
+ try{r=await fetch(K.s+'/api/'+pad+(stuur?'':'?k='+K.k),{method:stuur?'POST':'GET',headers:{...(b&&{authorization:'Bearer '+b}),...(stuur&&{'content-type':'application/json'})},body:stuur?JSON.stringify({...body,k:K.k}):undefined,signal:stop.signal});d=await r.json()}
+ catch{throw Error(NET)}finally{clearTimeout(t)}
+ if(!r.ok)throw Object.assign(Error(d.fout||NET),{code:r.status});return d};
+let sleutel,namen;
+const haal=async n=>{const r=await fetch(`data/${n}.bin`,{cache:'force-cache'});if(!r.ok)throw Error(r.status);const d=new Uint8Array(await r.arrayBuffer());
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12),additionalData:bytes(n)},sleutel,d.subarray(12))};
+const soort={webp:'image/webp',mp3:'audio/mpeg'},klaar={},onderweg={};
+const beeld=n=>onderweg[n]??=haal(namen[n]).then(d=>klaar[n]=URL.createObjectURL(new Blob([d],{type:soort[n.split('.').pop()]}))).catch(e=>{delete onderweg[n];throw e});
+self.beeld=beeld;self.beeldKlaar=klaar;
+
+/* bewaren voor de volgende keer: `wiel` als je binnen bent, `wiel-wacht` zolang Remi nog moet kijken */
+const KASTEN=['sessionStorage','localStorage'];
+const pak=n=>{for(const k of KASTEN)try{const v=self[k].getItem(n);if(v)return v}catch{}},lees=n=>{try{return JSON.parse(pak(n))}catch{}};
+const wis=n=>{for(const k of KASTEN)try{self[k].removeItem(n)}catch{}};
+const leg=(n,o,lang=true)=>{wis(n);try{self[KASTEN[+lang]].setItem(n,JSON.stringify(o))}catch{}};
+const blijvend=()=>{try{return !!localStorage.getItem('wiel')}catch{return false}};
+
+/* de pagina neerzetten en het wiel laten wegrollen */
+const bijna=(e,f)=>{if(!e)return;const o=new IntersectionObserver(([q])=>{if(q.isIntersecting){o.disconnect();f()}},{rootMargin:'1400px 0px'});o.observe(e)};
+const laad=(i,n=0)=>beeld(i.dataset.b).then(u=>{i.src=u}).catch(()=>{if(n<7)setTimeout(()=>laad(i,n+1),2e3*2**n)});
+const open=async r=>{
+ sleutel=await crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']);
+ const p=JSON.parse(new TextDecoder().decode(await haal(K.p)));namen=p.beeld;
+ await beeld(p.held).then(u=>{const i=new Image;i.src=u;return i.decode()}).catch(()=>{});
+ return p};
+const zet=async p=>{
+ nu='';
+ if(!calm)await $('#vak').animate({opacity:[1,0]},{duration:170,fill:'forwards'}).finished;
+ const c=document.createElement('style');c.textContent=p.css;document.head.append(c);
+ root.classList.add('opent');document.body.insertAdjacentHTML('afterbegin',p.html);
+ document.querySelectorAll('img[data-b]').forEach((i,k)=>k?bijna(i,()=>laad(i)):laad(i));
+ const s=document.createElement('script');s.textContent=p.js;document.body.append(s);
+ for(const [plek,n,v] of p.vooraf)bijna($(plek),()=>beeld(n).then(u=>{if(v)root.style.setProperty(v,`url(${u})`)}).catch(()=>{}));
+ $('#gids').insertAdjacentHTML('beforeend','<div id="ikben"><p></p><button id="uitlog" type="button">Uitloggen</button></div>');$('#ikben p').textContent=`Ingelogd als ${self.lid.naam}`;
+ $('#uitlog').onclick=()=>{wis('wiel');wis('wiel-wacht');location.replace(location.pathname)};
+ /* terug naar de plek van daarnet, of naar het hoofdstuk in het adres */
+ history.scrollRestoration='manual';addEventListener('pagehide',()=>{try{sessionStorage.setItem('plek',scrollY)}catch{}});
+ const nav=performance.getEntriesByType('navigation')[0]?.type,doel=location.hash.length>1&&document.getElementById(location.hash.slice(1));let plek=0;try{plek=+sessionStorage.getItem('plek')||0}catch{}
+ const spring=()=>{if(plek&&(nav=='reload'||nav=='back_forward'))scrollTo({top:plek,behavior:'instant'});else if(doel)doel.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'})};spring();requestAnimationFrame(()=>requestAnimationFrame(spring));
+ const kop=$('h1');kop.tabIndex=-1;kop.focus({preventScroll:true});
+ const b=rol.getBoundingClientRect(),d=innerWidth-b.left+60,h=spin?hoek():0,weg=()=>{slot.remove();$('#slotstijl').remove();root.classList.remove('opent')};
+ if(!calm)rol.animate([{transform:`translateX(0) rotate(${h}deg)`},{transform:`translateX(${d}px) rotate(${h+d/(rol.offsetWidth/2)*180/Math.PI}deg)`}],{duration:1150,easing:'cubic-bezier(.5,.05,.8,.6)',fill:'forwards'});
+ else rol.animate({opacity:[1,0]},{duration:300,fill:'forwards'});
+ $('#gloed').animate({opacity:[1,0]},{duration:calm?300:950,delay:calm?0:120,easing:'ease-in-out',fill:'both'});
+ setTimeout(weg,calm?320:1180)};
+
+/* het scherm: inloggen, een account aanvragen, wachten op Remi, wachtwoord vergeten of een nieuw wachtwoord kiezen */
+const STAND={'#inloggen':'in','#account':'nieuw','#vergeten':'vergeten'};
+const uitleg=$('#uitleg'),let1=$('#let'),muis=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let nu='',heen=STAND[location.hash]||/^#nieuw=/.test(location.hash)?'':location.hash,link='',bezig=false;
+const vak=()=>$(`#vak [data-stand="${nu}"]`),velden=()=>[...vak().querySelectorAll('input:not([type=checkbox]):not([hidden]),textarea')];
+const meld=(t,veld)=>{const f=$('#fout-'+nu);f.textContent=t;f.hidden=!t;for(const v of velden())v.removeAttribute('aria-invalid');if(veld){veld.setAttribute('aria-invalid',true);veld.focus()}};
+const draaiStand=()=>{const l=velden();stand(l.length?Math.round(l.reduce((s,v)=>s+Math.min(1,[...v.value].length/6),0)*N/l.length):N)};
+const zie=(n,t='')=>{const mail=nu&&velden().find(v=>v.type=='email')?.value;nu=n;slot.dataset.stand=n;for(const e of document.querySelectorAll('#vak [data-stand]'))e.hidden=e.dataset.stand!==n;
+ uitleg.hidden=true;let1.textContent=t;let1.hidden=!t;meld('');const v=velden(),m=v.find(e=>e.type=='email');if(m&&mail&&!m.value)m.value=mail;draaiStand();scrollTo(0,0);if(muis)v.find(e=>!e.value)?.focus({preventScroll:true})};
+const plaats=h=>{if(location.hash!==h)history.replaceState(null,'',h||location.pathname)};
+
+/* de server zegt wie je bent: naar binnen, of nog even wachten */
+const binnen=async(d,lang=true)=>{if(d.status!=='goed'){leg('wiel-wacht',{b:d.bewijs,naam:d.naam,lang});blok();plaats('');zie('wacht');return volg()}
+ let p;try{p=await open(uit(d.sleutel))}catch{throw Error(NET)}
+ wis('wiel-wacht');leg('wiel',{b:d.bewijs,k:K.k,s:d.sleutel,naam:d.naam},lang);self.lid={naam:d.naam,bewijs:d.bewijs};plaats(heen);await zet(p)};
+const werk=async(knop,tekst,doe)=>{if(bezig)return;const was=knop.textContent;bezig=true;meld('');knop.disabled=true;knop.textContent=tekst;document.activeElement?.blur();draai();
+ try{await doe()}catch(e){blok();const l=velden(),v=/mailadres\. |mailadres klopt/.test(e.message)?l.find(x=>x.type=='email'):/wachtwoord/.test(e.message)?l.at(-1):null;meld(e.message,e.code<429?v:null)}finally{bezig=false;knop.disabled=false;knop.textContent=was}};
+const LEEG={mail:'Vul je mailadres in.',ww:'Vul je wachtwoord in.',nnaam:'Vul je naam in.',nfam:'Vertel hoe je familie bent, dan weet Remi wie je bent.',nmail:'Vul je mailadres in.',nww:'Kies een wachtwoord.',kmail:'Vul je mailadres in.',hww:'Kies een wachtwoord.'};
+const DOE={
+ deur:()=>['Bezig met openen',async()=>binnen(await vraag('lid/in',{mail:$('#mail').value,wachtwoord:$('#ww').value}),$('#blijf').checked)],
+ aanvraag:()=>['Bezig met versturen',async()=>binnen(await vraag('lid/nieuw',{naam:$('#nnaam').value,familie:$('#nfam').value,mail:$('#nmail').value,wachtwoord:$('#nww').value}))],
+ kwijt:()=>['Bezig met versturen',async()=>{await vraag('lid/vergeten',{mail:$('#kmail').value});blok();plaats('');zie('in','Het bericht ligt bij Remi. Hij stuurt je zelf een link, er komt geen mail. Duurt het lang, vraag er hem dan even naar.')}],
+ herstel:()=>['Bezig met openen',async()=>binnen(await vraag('lid/herstel',{link,wachtwoord:$('#hww').value}))]};
+for(const [id,doe] of Object.entries(DOE))$('#'+id).onsubmit=e=>{e.preventDefault();const mist=velden().find(v=>!v.value.trim());if(mist)return meld(LEEG[mist.id],mist);werk(e.target.querySelector('.hoofd'),...doe())};
+slot.addEventListener('input',e=>{if(e.target.type=='checkbox')return;if(!$('#fout-'+nu).hidden)meld('');draaiStand()});
+slot.addEventListener('click',e=>{const k=e.target.closest('.toon');if(!k)return;const v=k.previousElementSibling,t=v.type=='password';v.type=t?'text':'password';k.textContent=t?'Verberg':'Toon';k.setAttribute('aria-pressed',t);v.focus()});
+
+/* wachten tot Remi heeft gekeken. Kijkt alleen als de pagina in beeld is, en steeds minder vaak. */
+let klok=0,keer=0;
+const volg=async zelf=>{clearTimeout(klok);const w=lees('wiel-wacht');if(nu!=='wacht'||!w||document.hidden||bezig)return;
+ const kijk=async()=>{let d;try{d=await vraag('lid',{b:w.b})}catch(e){if(e.code!==401){if(zelf)throw e;return}wis('wiel-wacht');blok();return zie('in','Je aanvraag is er niet meer. Vraag het even aan Remi.')}
+  if(d.status==='goed'){draai();await binnen(d,w.lang)}else if(zelf){blok();meld('Remi heeft er nog niet naar gekeken.')}};
+ if(zelf)await werk($('#wacht .hoofd'),'Even kijken',kijk);else await kijk().catch(()=>{});
+ if(nu==='wacht')klok=setTimeout(volg,Math.min(6e4,7e3*1.2**keer++))};
+$('#wacht .hoofd').onclick=()=>volg(true);
+document.addEventListener('visibilitychange',()=>{keer=0;if(!document.hidden)volg()});
+const wissel=()=>{if(/^#nieuw=/.test(location.hash))return nu?begin():location.reload();if(!nu)return;const n=STAND[location.hash];if(n&&n!==nu){if(nu==='wacht'&&n==='in')wis('wiel-wacht');zie(n)}else if(!n&&!location.hash&&['nieuw','vergeten'].includes(nu))zie('in')};
+addEventListener('hashchange',wissel);
+
+/* was je al binnen? Dan meteen open, en intussen navragen of dat nog zo is. */
+const uitgelogd=t=>{wis('wiel');try{sessionStorage.setItem('wiel-uit',t)}catch{}location.reload()};
+const terug=async w=>{uitleg.hidden=true;stand(N);draai();
+ const na=vraag('lid',{b:w.b}).then(d=>d.status==='goed'?d:'weg',e=>e.code===401?'weg':null);
+ if(w.k===K.k&&w.s)try{const p=await open(uit(w.s));self.lid={naam:w.naam,bewijs:w.b};plaats(heen||(STAND[location.hash]?'':location.hash));
+  na.then(d=>{if(d==='weg')return uitgelogd('Je bent uitgelogd. Log opnieuw in.');if(d&&pak('wiel')){self.lid.bewijs=d.bewijs;leg('wiel',{b:d.bewijs,k:K.k,s:d.sleutel,naam:d.naam},blijvend())}});return zet(p)}catch(e){if(e.name!=='OperationError'){await na;return hapert(w)}}
+ const d=await na;if(d==='weg')return uitgelogd('Je bent uitgelogd. Log opnieuw in.');if(!d)return hapert(w);await binnen(d,blijvend()).catch(()=>hapert(w))};
+const hapert=w=>{blok();uitleg.hidden=false;uitleg.replaceChildren(NET+' ',Object.assign(document.createElement('button'),{className:'hoofd',type:'button',textContent:'Probeer opnieuw',onclick:()=>terug(w)}))};
+const begin=async()=>{const h=/^#nieuw=(.+)$/.exec(location.hash)?.[1];
+ if(h){plaats('');link=h;draai();try{const d=await vraag('lid/herstel',{link});blok();$('#hmail').value=d.mail;$('#hwie').textContent=`Dag ${d.naam.split(' ')[0]}. Kies een nieuw wachtwoord voor ${d.mail}.`;return zie('herstel')}catch(e){blok();return zie('in',e.message)}}
+ const w=lees('wiel');if(w?.b)return terug(w);
+ let t='';try{t=sessionStorage.getItem('wiel-uit')||'';sessionStorage.removeItem('wiel-uit')}catch{}
+ if(lees('wiel-wacht')?.b){zie('wacht',t);return volg()}
+ if(!t&&pak('wiel')){wis('wiel');return zie('nieuw','Het familiewachtwoord is vervallen. Iedereen heeft nu een eigen account.')}
+ zie(STAND[location.hash]||'in',t)};
+if(!self.crypto?.subtle||!self.DOMMatrix||!('animate' in rol)){
+ if(location.protocol=='http:'){const veilig='https:'+location.href.slice(5);uitleg.replaceChildren('Deze pagina opent alleen via een beveiligde verbinding. ',Object.assign(document.createElement('a'),{href:veilig,textContent:'Ga naar de beveiligde pagina'}));location.replace(veilig)}
+ else uitleg.textContent='Deze browser is te oud om de stamboom te openen. Werk hem bij, of gebruik een andere telefoon of computer.'}
+else begin();
+}</script></body></html>
