@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8">
 <title>Het wiel van Gommans</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-TgPhZeVkOeYe7F/rS38gD7YW+CX/dyQH52OJ1DQSjgM=' 'sha256-U3wM4JDXy1ELNKZChk443choN15p0opAoVoGTqEO87s=';style-src 'unsafe-inline';img-src 'self' blob: data: https://wiel-van-gommans.vercel.app;media-src blob: https://wiel-van-gommans.vercel.app https://qpxfmnnpeetfqkqu.private.blob.vercel-storage.com;font-src 'self';connect-src 'self' blob: https://wiel-van-gommans.vercel.app https://vercel.com;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-yvLS7elrws7+os9bTqpDJ+aYm1a+756Vo1Yvh2FkDls=' 'sha256-0n0QeYnjHWZ4CkyfNWr9iziskmaxZqIwOfOpYc8+wgY=';style-src 'unsafe-inline';img-src 'self' blob: data: https://wiel-van-gommans.vercel.app;media-src blob: https://wiel-van-gommans.vercel.app https://qpxfmnnpeetfqkqu.private.blob.vercel-storage.com;font-src 'self';connect-src 'self' blob: https://wiel-van-gommans.vercel.app https://vercel.com;worker-src 'self';manifest-src 'self';base-uri 'none';form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#281234">
@@ -122,7 +122,7 @@ html,body{margin:0;background:#281234;-webkit-text-size-adjust:100%}
 <button class="hoofd">Bewaar en open de stamboom</button></form>
 <noscript><p>Zet JavaScript aan om de stamboom te openen.</p></noscript></main></div>
 <script>{
-const $=s=>document.querySelector(s),root=document.documentElement,K={k:'22762323',p:'179bfdd0bc55caf1',s:'https://wiel-van-gommans.vercel.app'};
+const $=s=>document.querySelector(s),root=document.documentElement,K={k:'22762323',p:'ef8f5b03feb9f7c0',s:'https://wiel-van-gommans.vercel.app'};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* het wiel, met dezelfde tekenhand als de pagina */
@@ -165,17 +165,25 @@ const leg=(n,o,lang=true)=>{wis(n);try{self[KASTEN[+lang]].setItem(n,JSON.string
 const blijvend=()=>{try{return !!localStorage.getItem('wiel')}catch{return false}};
 /* uitloggen wist alles wat hier staat, ook waar iemand mee bezig was: het kan de computer van een ander zijn */
 const vergeet=()=>{for(const k of KASTEN)try{for(const n of Object.keys(self[k]))if(/^wiel(-|$)/.test(n))self[k].removeItem(n)}catch{}};
+/* en Remi krijgt daar dan ook geen meldingen meer */
+const meldAf=()=>{const w=lees('wiel'),t=lees('wiel-telefoon');return w?.beheer&&t&&Promise.race([vraag('lid/telefoon/uit',{b:w.b,id:t.id}).catch(()=>{}),new Promise(r=>setTimeout(r,3e3))])};
 /* wat de server over je zegt, voor nu en voor de volgende keer */
-const ken=(d,lang)=>{self.lid=Object.assign(self.lid||{},{naam:d.naam,bewijs:d.bewijs,beheer:d.beheer,wacht:d.wacht});leg('wiel',{b:d.bewijs,k:K.k,s:d.sleutel,naam:d.naam,beheer:d.beheer},lang);if($('#ikben'))beheerknop()};
+const ken=(d,lang)=>{self.lid=Object.assign(self.lid||{},{naam:d.naam,bewijs:d.bewijs,beheer:d.beheer,wacht:d.wacht,telefoon:d.telefoon});leg('wiel',{b:d.bewijs,k:K.k,s:d.sleutel,naam:d.naam,beheer:d.beheer},lang);if($('#ikben'))beheerknop()};
 
 /* alleen voor Remi: de weg naar het beheer, met hoeveel er op hem wacht. De server beslist of iemand dat mag, bij het kaartje en bij elke stap daarna. */
-const naarBeheer=async(b,hoe='assign')=>location[hoe](K.s+'/beheer/#kaartje='+(await vraag('lid/beheer',{b})).kaartje);
+const losseApp=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+const naarBeheer=async(b,hoe='assign',id='')=>{const {kaartje}=await vraag('lid/beheer',{b});
+ /* in de app op het beginscherm opent het beheer in een venster boven de site. Is dat weer dicht, dan klopt het getal bij de eerste tik. */
+ if(losseApp())addEventListener('pointerdown',kijkNa,{once:true});location[hoe](K.s+'/beheer/#kaartje='+kaartje+(id&&'&i='+id))};
+/* het adres van een melding: #beheer, met erachter waar het over gaat */
+const isBeheer=h=>/^#beheer(=|$)/.test(h),welke=h=>/^#beheer=([\w-]{1,60})$/.exec(h)?.[1]||'';
 const beheerknop=()=>{const {beheer,wacht:n}=self.lid;for(const e of document.querySelectorAll('.beheer'))e.remove();if(!beheer)return;
  for(const [na,klas] of [['#vuur .kn.anders','kn anders beheer'],['#ikben p','beheer']]){const a=document.createElement('a');a.className=klas;a.href=K.s+'/beheer/';a.textContent='Beheer';
   if(n){const t=document.createElement('span');t.textContent=n;a.append(t);a.setAttribute('aria-label',`Beheer, ${n} ${n===1?'wacht':'wachten'} op je`)}
   a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();naarBeheer(self.lid.bewijs).catch(f=>f.code===401?uitgelogd():location.assign(a.href))};
-  $(na).after(a)}};
-const kijkNa=()=>{if(!document.hidden&&self.lid?.beheer&&pak('wiel'))vraag('lid',{b:self.lid.bewijs}).then(d=>pak('wiel')&&ken(d,blijvend()),()=>{})};
+  $(na).after(a)}
+ dispatchEvent(new Event('lid'))};
+const kijkNa=()=>{if((!document.hidden||losseApp())&&self.lid?.beheer&&pak('wiel'))vraag('lid',{b:self.lid.bewijs}).then(d=>pak('wiel')&&ken(d,blijvend()),()=>{})};
 
 /* de pagina neerzetten en het wiel laten wegrollen */
 const bijna=(e,f)=>{if(!e)return;const o=new IntersectionObserver(([q])=>{if(q.isIntersecting){o.disconnect();f()}},{rootMargin:'1400px 0px'});o.observe(e)};
@@ -194,7 +202,7 @@ const zet=async p=>{
  const s=document.createElement('script');s.textContent=p.js;document.body.append(s);
  for(const [plek,n,v] of p.vooraf)bijna($(plek),()=>beeld(n).then(u=>{if(v)root.style.setProperty(v,`url(${u})`)}).catch(()=>{}));
  $('#gids').insertAdjacentHTML('beforeend','<div id="ikben"><p></p><button id="uitlog" type="button">Uitloggen</button></div>');$('#ikben p').textContent=`Ingelogd als ${self.lid.naam}`;
- $('#uitlog').onclick=()=>{vergeet();location.replace(self.lid.beheer?K.s+'/beheer/#uit':location.pathname)};
+ $('#uitlog').onclick=async()=>{await meldAf();vergeet();location.replace(self.lid.beheer?K.s+'/beheer/#uit':location.pathname)};
  beheerknop();document.addEventListener('visibilitychange',kijkNa);addEventListener('pageshow',e=>{if(e.persisted)kijkNa()});
  /* terug naar de plek van daarnet, of naar het hoofdstuk in het adres */
  history.scrollRestoration='manual';addEventListener('pagehide',()=>{try{sessionStorage.setItem('plek',scrollY)}catch{}});
@@ -210,8 +218,8 @@ const zet=async p=>{
 /* het scherm: inloggen, een account aanvragen, wachten op Remi, wachtwoord vergeten of een nieuw wachtwoord kiezen */
 const STAND={'#inloggen':'in','#account':'nieuw','#vergeten':'vergeten'};
 const uitleg=$('#uitleg'),let1=$('#let'),muis=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const hoofdstuk=()=>STAND[location.hash]||/^#(nieuw=|beheer$|uitloggen$)/.test(location.hash)?'':location.hash;
-let nu='',heen=location.hash==='#beheer'?'#beheer':hoofdstuk(),link='',bezig=false;
+const hoofdstuk=()=>STAND[location.hash]||/^#(nieuw=|beheer(=|$)|uitloggen$)/.test(location.hash)?'':location.hash;
+let nu='',heen=isBeheer(location.hash)?location.hash:hoofdstuk(),link='',bezig=false;
 const vak=()=>$(`#vak [data-stand="${nu}"]`),velden=()=>[...vak().querySelectorAll('input:not([type=checkbox]):not([hidden]),textarea')];
 const meld=(t,veld)=>{const f=$('#fout-'+nu);f.textContent=t;f.hidden=!t;for(const v of velden())v.removeAttribute('aria-invalid');if(veld){veld.setAttribute('aria-invalid',true);veld.focus()}};
 const draaiStand=()=>{const l=velden();stand(l.length?Math.round(l.reduce((s,v)=>s+Math.min(1,[...v.value].length/6),0)*N/l.length):N)};
@@ -221,7 +229,7 @@ const plaats=h=>{if(location.hash!==h)history.replaceState(null,'',h||location.p
 
 /* de server zegt wie je bent: naar binnen, of nog even wachten */
 const binnen=async(d,lang=true)=>{if(d.status!=='goed'){leg('wiel-wacht',{b:d.bewijs,naam:d.naam,lang});blok();plaats('');zie('wacht');return volg()}
- if(heen==='#beheer'){heen='';if(d.beheer){ken(d,lang);return naarBeheer(d.bewijs,'replace')}}
+ if(isBeheer(heen)){const id=welke(heen);heen='';if(d.beheer){ken(d,lang);if(!losseApp())return naarBeheer(d.bewijs,'replace',id);naarBeheer(d.bewijs,'assign',id).catch(()=>{})}}
  let p;try{p=await open(uit(d.sleutel))}catch{throw Error(NET)}
  wis('wiel-wacht');ken(d,lang);plaats(heen);await zet(p)};
 const werk=async(knop,tekst,doe)=>{if(bezig)return;const was=knop.textContent;bezig=true;meld('');knop.disabled=true;knop.textContent=tekst;document.activeElement?.blur();draai();
@@ -245,13 +253,17 @@ const volg=async zelf=>{clearTimeout(klok);const w=lees('wiel-wacht');if(nu!=='w
  if(nu==='wacht')klok=setTimeout(volg,Math.min(6e4,7e3*1.2**keer++))};
 $('#wacht .hoofd').onclick=()=>volg(true);
 document.addEventListener('visibilitychange',()=>{keer=0;if(!document.hidden)volg()});
-const wissel=()=>{if(/^#nieuw=/.test(location.hash))return nu?begin():location.reload();if(!nu)return;const n=STAND[location.hash];if(n&&n!==nu){if(nu==='wacht'&&n==='in')wis('wiel-wacht');zie(n)}else if(!n&&!location.hash&&['nieuw','vergeten'].includes(nu))zie('in')};
+const wissel=()=>{if(/^#nieuw=/.test(location.hash))return nu?begin():location.reload();
+ /* een tik op een melding terwijl de site al open staat */
+ if(isBeheer(location.hash)){const h=location.hash,w=lees('wiel');if(nu)heen=h;else if(w?.beheer){history.replaceState(history.state,'',location.pathname);naarBeheer(w.b,'assign',welke(h)).catch(e=>e.code===401&&uitgelogd())}return}
+ if(!nu)return;const n=STAND[location.hash];if(n&&n!==nu){if(nu==='wacht'&&n==='in')wis('wiel-wacht');zie(n)}else if(!n&&!location.hash&&['nieuw','vergeten'].includes(nu))zie('in')};
 addEventListener('hashchange',wissel);
+navigator.serviceWorker?.addEventListener('message',e=>{const h=e.data?.naar;if(/^#(beheer|meldingen)/.test(h)){if(location.hash===h)history.replaceState(history.state,'',location.pathname);location.hash=h}});
 
 /* was je al binnen? Dan meteen open, en intussen navragen of dat nog zo is. */
 const uitgelogd=()=>{wis('wiel');try{sessionStorage.setItem('wiel-uit','Je bent uitgelogd. Log opnieuw in.')}catch{}location.reload()};
 const terug=async w=>{uitleg.hidden=true;stand(N);draai();
- if(heen==='#beheer')try{return await naarBeheer(w.b,'replace')}catch(e){if(e.code===401)return uitgelogd();heen=''}
+ if(isBeheer(heen)){const id=welke(heen);heen='';if(losseApp())naarBeheer(w.b,'assign',id).catch(()=>{});else try{return await naarBeheer(w.b,'replace',id)}catch(e){if(e.code===401)return uitgelogd()}}
  const na=vraag('lid',{b:w.b}).then(d=>d.status==='goed'?d:'weg',e=>e.code===401?'weg':null);
  if(w.k===K.k&&w.s)try{const p=await open(uit(w.s));self.lid={naam:w.naam,bewijs:w.b,beheer:w.beheer};plaats(heen||hoofdstuk());
   na.then(d=>{if(d==='weg')return uitgelogd();if(d&&pak('wiel'))ken(d,blijvend())});return zet(p)}catch(e){if(e.name!=='OperationError'){await na;return hapert(w)}}
@@ -259,7 +271,7 @@ const terug=async w=>{uitleg.hidden=true;stand(N);draai();
 const hapert=w=>{blok();uitleg.hidden=false;uitleg.replaceChildren(NET+' ',Object.assign(document.createElement('button'),{className:'hoofd',type:'button',textContent:'Probeer opnieuw',onclick:()=>terug(w)}))};
 const begin=async()=>{const h=/^#nieuw=(.+)$/.exec(location.hash)?.[1];
  if(h){plaats('');link=h;draai();try{const d=await vraag('lid/herstel',{link});blok();$('#hmail').value=d.mail;$('#hwie').textContent=`Dag ${d.naam.split(' ')[0]}. Kies een nieuw wachtwoord voor ${d.mail}.`;return zie('herstel')}catch(e){blok();return zie('in',e.message)}}
- if(location.hash==='#uitloggen'&&lees('wiel')?.beheer)vergeet();
+ if(location.hash==='#uitloggen'&&lees('wiel')?.beheer){await meldAf();vergeet()}
  const w=lees('wiel');if(w?.b)return terug(w);
  let t='';try{t=sessionStorage.getItem('wiel-uit')||'';sessionStorage.removeItem('wiel-uit')}catch{}
  if(lees('wiel-wacht')?.b){zie('wacht',t);return volg()}
